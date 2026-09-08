@@ -3,9 +3,9 @@ package moriyashiine.lostrelics.client.renderer.blockentity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import it.unimi.dsi.fastutil.HashCommon;
-import moriyashiine.lostrelics.client.event.AltarClientEvent;
 import moriyashiine.lostrelics.client.renderer.blockentity.state.AltarRenderState;
 import moriyashiine.lostrelics.common.world.level.block.entity.AltarBlockEntity;
+import moriyashiine.strawberrylib.api.module.SLibClientUtils;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -43,6 +43,6 @@ public record AltarRenderer(ItemModelResolver itemModelResolver) implements Bloc
 	public void extractRenderState(AltarBlockEntity blockEntity, AltarRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
 		BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
 		itemModelResolver.updateForTopItem(state.stackState, blockEntity.getStack(), ItemDisplayContext.GROUND, blockEntity.getLevel(), null, HashCommon.long2int(blockEntity.getBlockPos().asLong()));
-		state.rotation = Mth.wrapDegrees((state.blockPos.hashCode() + AltarClientEvent.clientTime + partialTicks) * 4);
+		state.rotation = Mth.wrapDegrees((SLibClientUtils.getTickCount() + (short) state.blockPos.hashCode() + partialTicks) * 4);
 	}
 }
