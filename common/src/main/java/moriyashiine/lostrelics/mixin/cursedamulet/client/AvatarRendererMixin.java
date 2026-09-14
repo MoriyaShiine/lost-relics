@@ -1,8 +1,8 @@
 package moriyashiine.lostrelics.mixin.cursedamulet.client;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.blaze3d.vertex.PoseStack;
 import moriyashiine.lostrelics.client.event.CursedAmuletClientEvent;
+import moriyashiine.lostrelics.client.renderer.entity.RelicSkeletonModelHolder;
 import moriyashiine.lostrelics.client.renderer.entity.model.RelicSkeletonModel;
 import moriyashiine.lostrelics.client.renderer.entity.state.RelicSkeletonRenderState;
 import moriyashiine.lostrelics.common.init.LostRelicsItems;
@@ -17,7 +17,6 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Avatar;
@@ -26,19 +25,24 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(AvatarRenderer.class)
-public abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & ClientAvatarEntity> extends LivingEntityRenderer<AbstractClientPlayer, AvatarRenderState, PlayerModel> {
+@Mixin(value = AvatarRenderer.class, priority = 950)
+public abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & ClientAvatarEntity> extends LivingEntityRenderer<AbstractClientPlayer, AvatarRenderState, PlayerModel> implements RelicSkeletonModelHolder {
 	@Unique
-	private PlayerModel originalModel, relicSkeletonModel;
+	private RelicSkeletonModel relicSkeletonModel;
 
 	public AvatarRendererMixin(EntityRendererProvider.Context context, PlayerModel model, float shadow) {
 		super(context, model, shadow);
 	}
 
+	@Override
+	public RelicSkeletonModel lostrelics$getRelicSkeletonModel() {
+		return relicSkeletonModel;
+	}
+
 	@Inject(method = "<init>", at = @At("TAIL"))
 	private void lostrelics$cursedAmulet(EntityRendererProvider.Context context, boolean slimSteve, CallbackInfo ci) {
-		originalModel = model;
 		relicSkeletonModel = new RelicSkeletonModel(context.bakeLayer(RelicSkeletonModel.LAYER));
 	}
 
@@ -56,26 +60,12 @@ public abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & Clie
 		}
 	}
 
-	@ModifyReturnValue(method = "getTextureLocation(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/resources/Identifier;", at = @At("RETURN"))
-	private Identifier lostrelics$cursedAmulet(Identifier original, AvatarRenderState state) {
+	@Inject(method = "getTextureLocation(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/resources/Identifier;", at = @At("HEAD"), cancellable = true)
+	private void lostrelics$cursedAmulet(AvatarRenderState state, CallbackInfoReturnable<Identifier> cir) {
 		RelicSkeletonRenderState relicSkeletonRenderState = state.getData(RelicSkeletonRenderState.KEY);
 		if (relicSkeletonRenderState != null && relicSkeletonRenderState.enabled) {
-			return relicSkeletonRenderState.gemType.getTexture();
+			cir.setReturnValue(relicSkeletonRenderState.gemType.getTexture());
 		}
-		return original;
-	}
-
-	@Inject(method = "setupRotations(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V", at = @At("TAIL"))
-	private void lostrelics$cursedAmulet(AvatarRenderState state, PoseStack poseStack, float bodyRot, float entityScale, CallbackInfo ci) {
-		RelicSkeletonRenderState relicSkeletonRenderState = state.getData(RelicSkeletonRenderState.KEY);
-		if (relicSkeletonRenderState != null && relicSkeletonRenderState.enabled) {
-			model = relicSkeletonModel;
-		}
-	}
-
-	@Inject(method = "submitNameDisplay(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("TAIL"))
-	private void lostrelics$cursedAmulet(AvatarRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, CallbackInfo ci) {
-		model = originalModel;
 	}
 
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
