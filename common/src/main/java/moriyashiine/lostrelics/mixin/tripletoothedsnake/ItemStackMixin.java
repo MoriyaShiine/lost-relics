@@ -21,7 +21,7 @@ public abstract class ItemStackMixin implements ItemInstance, DataComponentHolde
 	private Component lostrelics$tripleToothedSnake(Component original) {
 		if (has(LostRelicsDataComponents.TAINTED_POTION)) {
 			if (is(Items.POTION) || is(Items.SPLASH_POTION) || is(Items.LINGERING_POTION) || is(Items.TIPPED_ARROW)) {
-				return Component.translatable((getItem().getDescriptionId() + ".lostrelics.tainted_potion").replace(".effect.empty", ""));
+				return Component.translatable((getItem().getDescriptionId() + ".lost_relics.tainted_potion").replace(".effect.empty", ""));
 			}
 		}
 		return original;
