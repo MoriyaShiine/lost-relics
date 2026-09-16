@@ -1,8 +1,6 @@
 package moriyashiine.lostrelics.common.world.level.block;
 
-import com.mojang.serialization.MapCodec;
 import moriyashiine.lostrelics.common.init.LostRelicsSoundEvents;
-import moriyashiine.lostrelics.common.tag.LostRelicsItemTags;
 import moriyashiine.lostrelics.common.world.level.block.entity.AltarBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -32,8 +30,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public class AltarBlock extends HorizontalDirectionalBlock implements EntityBlock {
-	public static final MapCodec<AltarBlock> CODEC = simpleCodec(AltarBlock::new);
-
 	private static final VoxelShape SHAPE = box(0.5, 0, 0.5, 15.5, 15, 15.5);
 
 	public final TagKey<Item> relicTag;
@@ -41,15 +37,6 @@ public class AltarBlock extends HorizontalDirectionalBlock implements EntityBloc
 	public AltarBlock(Properties properties, TagKey<Item> relicTag) {
 		super(properties);
 		this.relicTag = relicTag;
-	}
-
-	public AltarBlock(Properties properties) {
-		this(properties, LostRelicsItemTags.RELICS);
-	}
-
-	@Override
-	protected MapCodec<AltarBlock> codec() {
-		return CODEC;
 	}
 
 	@Override

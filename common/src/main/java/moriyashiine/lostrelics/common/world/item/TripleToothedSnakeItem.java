@@ -1,6 +1,7 @@
 package moriyashiine.lostrelics.common.world.item;
 
 import moriyashiine.lostrelics.common.init.LostRelicsDataComponents;
+import moriyashiine.lostrelics.common.init.LostRelicsPotions;
 import moriyashiine.lostrelics.common.tag.LostRelicsMobEffectTags;
 import moriyashiine.lostrelics.common.util.LostRelicsUtil;
 import moriyashiine.strawberrylib.api.module.SLibUtils;
@@ -78,7 +79,7 @@ public class TripleToothedSnakeItem extends Item {
 	}
 
 	public static PotionContents create(Iterable<MobEffectInstance> effects) {
-		PotionContents potionContents = PotionContents.EMPTY;
+		PotionContents potionContents = new PotionContents(LostRelicsPotions.TAINTED);
 		for (MobEffectInstance instance : effects) {
 			potionContents = potionContents.withEffectAdded(instance);
 		}

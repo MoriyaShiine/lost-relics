@@ -36,6 +36,7 @@ public class LostRelics implements ModInitializer {
 		LostRelicsEntityTypes.init();
 		LostRelicsItems.init();
 		LostRelicsParticleTypes.init();
+		LostRelicsPotions.init();
 		LostRelicsRecipeSerializers.init();
 		LostRelicsSoundEvents.init();
 	}

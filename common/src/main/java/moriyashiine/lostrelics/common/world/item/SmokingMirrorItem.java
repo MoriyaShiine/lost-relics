@@ -1,6 +1,7 @@
 package moriyashiine.lostrelics.common.world.item;
 
 import moriyashiine.lostrelics.common.init.LostRelicsSoundEvents;
+import moriyashiine.lostrelics.common.tag.LostRelicsBlockTags;
 import moriyashiine.lostrelics.common.util.LostRelicsUtil;
 import moriyashiine.lostrelics.common.world.entity.Doppelganger;
 import moriyashiine.strawberrylib.api.module.SLibUtils;
@@ -33,7 +34,7 @@ public class SmokingMirrorItem extends Item {
 						int dX = player.getRandom().nextIntBetweenInclusive(minH, maxH) * (player.getRandom().nextBoolean() ? 1 : -1);
 						int dY = player.getRandom().nextIntBetweenInclusive(-6, 6);
 						int dZ = player.getRandom().nextIntBetweenInclusive(minH, maxH) * (player.getRandom().nextBoolean() ? 1 : -1);
-						if (doppelganger.randomTeleport(player.getX() + dX, player.getY() + dY, player.getZ() + dZ, false)) {
+						if (doppelganger.randomTeleport(player.getX() + dX, player.getY() + dY, player.getZ() + dZ, false, LostRelicsBlockTags.DOPPELGANGER_DOES_NOT_TELEPORT_TO)) {
 							level.addFreshEntity(doppelganger);
 							SLibUtils.addParticles(doppelganger, ParticleTypes.SMOKE, 128, ParticleAnchor.BODY);
 							SLibUtils.playSound(doppelganger, LostRelicsSoundEvents.ENTITY_GENERIC_SPAWN);

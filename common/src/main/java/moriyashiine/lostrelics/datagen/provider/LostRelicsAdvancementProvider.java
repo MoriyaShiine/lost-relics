@@ -32,61 +32,56 @@ public class LostRelicsAdvancementProvider extends FabricAdvancementProvider {
 				.display(Items.MOSSY_COBBLESTONE,
 						Component.translatable("advancements.lost_relics.adventure.find_jungle_pyramid.title"),
 						Component.translatable("advancements.lost_relics.adventure.find_jungle_pyramid.description"),
-						null,
 						AdvancementType.TASK,
 						true,
 						true,
 						false)
 				.addCriterion("jungle_pyramid", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(registries.lookupOrThrow(Registries.STRUCTURE).getOrThrow(BuiltinStructures.JUNGLE_TEMPLE))))
-				.save(consumer, LostRelics.id("adventure/find_jungle_pyramid").toString());
+				.save(consumer, LostRelics.id("adventure/find_jungle_pyramid"));
 
 		Advancement.Builder.advancement()
 				.parent(findJunglePyramid)
 				.display(LostRelicsItems.CURSED_AMULET,
 						Component.translatable("advancements.lost_relics.adventure.cursed_amulet.title"),
 						Component.translatable("advancements.lost_relics.adventure.cursed_amulet.description"),
-						null,
 						AdvancementType.TASK,
 						true,
 						true,
 						false)
 				.addCriterion("has_relic", InventoryChangeTrigger.TriggerInstance.hasItems(LostRelicsItems.CURSED_AMULET))
-				.save(consumer, LostRelics.id("adventure/cursed_amulet").toString());
+				.save(consumer, LostRelics.id("adventure/cursed_amulet"));
 		Advancement.Builder.advancement()
 				.parent(findJunglePyramid)
 				.display(LostRelicsItems.SMOKING_MIRROR,
 						Component.translatable("advancements.lost_relics.adventure.smoking_mirror.title"),
 						Component.translatable("advancements.lost_relics.adventure.smoking_mirror.description"),
-						null,
 						AdvancementType.TASK,
 						true,
 						true,
 						false)
 				.addCriterion("has_relic", InventoryChangeTrigger.TriggerInstance.hasItems(LostRelicsItems.SMOKING_MIRROR))
-				.save(consumer, LostRelics.id("adventure/smoking_mirror").toString());
+				.save(consumer, LostRelics.id("adventure/smoking_mirror"));
 		Advancement.Builder.advancement()
 				.parent(findJunglePyramid)
 				.display(LostRelicsItems.TRIPLE_TOOTHED_SNAKE,
 						Component.translatable("advancements.lost_relics.adventure.triple_toothed_snake.title"),
 						Component.translatable("advancements.lost_relics.adventure.triple_toothed_snake.description"),
-						null,
 						AdvancementType.TASK,
 						true,
 						true,
 						false)
 				.addCriterion("has_relic", InventoryChangeTrigger.TriggerInstance.hasItems(LostRelicsItems.TRIPLE_TOOTHED_SNAKE))
-				.save(consumer, LostRelics.id("adventure/triple_toothed_snake").toString());
+				.save(consumer, LostRelics.id("adventure/triple_toothed_snake"));
 		Advancement.Builder.advancement()
 				.parent(findJunglePyramid)
 				.display(LostRelicsItems.TURQUOISE_EYE,
 						Component.translatable("advancements.lost_relics.adventure.turquoise_eye.title"),
 						Component.translatable("advancements.lost_relics.adventure.turquoise_eye.description"),
-						null,
 						AdvancementType.TASK,
 						true,
 						true,
 						false)
 				.addCriterion("has_relic", InventoryChangeTrigger.TriggerInstance.hasItems(LostRelicsItems.TURQUOISE_EYE))
-				.save(consumer, LostRelics.id("adventure/turquoise_eye").toString());
+				.save(consumer, LostRelics.id("adventure/turquoise_eye"));
 	}
 }

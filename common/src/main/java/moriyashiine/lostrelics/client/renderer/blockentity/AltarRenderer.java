@@ -33,7 +33,7 @@ public record AltarRenderer(ItemModelResolver itemModelResolver) implements Bloc
 		if (!state.stackState.isEmpty()) {
 			poseStack.pushPose();
 			poseStack.translate(0.5, 1.25, 0.5);
-			poseStack.mulPose(Axis.YP.rotationDegrees(state.rotation));
+			poseStack.rotateDegrees(Axis.YP, state.rotation);
 			state.stackState.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
 		}

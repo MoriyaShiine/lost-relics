@@ -35,7 +35,7 @@ public class TurquoiseEyeClientEvent {
 			ItemStack relic = LostRelicsUtil.getRelic(client.player, LostRelicsItems.TURQUOISE_EYE);
 			isRelicUsable = LostRelicsUtil.isUsable(client.player, relic);
 			if (level.getGameTime() % 20 == 0 && relic.getOrDefault(LostRelicsDataComponents.RELIC_TOGGLE, false)) {
-				for (BlockPos pos : BlockPos.withinManhattan(client.player.blockPosition(), 12, 12, 12)) {
+				for (BlockPos pos : BlockPos.withinBoxByManhattanDistance(client.player.blockPosition(), 12, 12, 12)) {
 					BlockState state = level.getBlockState(pos);
 					if (state.is(LostRelicsBlockTags.TREASURE) && !state.is(LostRelicsBlockTags.UNIMPORTANT_TREASURE)) {
 						double x = client.player.getX();

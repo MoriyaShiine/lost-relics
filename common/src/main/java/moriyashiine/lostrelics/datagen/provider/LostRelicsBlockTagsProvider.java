@@ -25,9 +25,14 @@ public class LostRelicsBlockTagsProvider extends FabricTagsProvider.BlockTagsPro
 				.forceAddTag(BlockTags.COPPER_ORES)
 				.forceAddTag(BlockTags.IRON_ORES);
 
+		builder(LostRelicsBlockTags.DOPPELGANGER_DOES_NOT_TELEPORT_TO)
+				.forceAddTag(BlockTags.DANGEROUS_FOR_TELEPORTATION);
+
+		builder(BlockTags.BLOCKS_MOTION_NO_LEAVES)
+				.add(LostRelicsBlockItemIds.JUNGLE_ALTAR);
 		builder(BlockTags.MINEABLE_WITH_PICKAXE)
-				.add(LostRelicsBlockItemIds.JUNGLE_ALTAR.block());
+				.add(LostRelicsBlockItemIds.JUNGLE_ALTAR);
 		builder(BlockTags.NEEDS_DIAMOND_TOOL)
-				.add(LostRelicsBlockItemIds.JUNGLE_ALTAR.block());
+				.add(LostRelicsBlockItemIds.JUNGLE_ALTAR);
 	}
 }

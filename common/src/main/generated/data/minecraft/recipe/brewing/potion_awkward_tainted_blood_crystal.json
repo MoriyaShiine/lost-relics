@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+	"item": "minecraft:potion",
+	"potion_contents": {
+	  "potions": "minecraft:awkward"
+	}
+  },
+  "output": {
+	"components": {
+	  "minecraft:potion_contents": {
+		"potion": "lost_relics:tainted"
+	  }
+	},
+	"id": "minecraft:potion"
+  },
+  "reagent": {
+	"item": "lost_relics:tainted_blood_crystal"
+  }
+}

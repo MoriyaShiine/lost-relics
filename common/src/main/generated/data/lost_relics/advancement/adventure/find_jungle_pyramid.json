@@ -3,17 +3,15 @@
   "criteria": {
 	"jungle_pyramid": {
 	  "conditions": {
-		"player": [
-		  {
-			"condition": "minecraft:entity_properties",
-			"entity": "this",
-			"predicate": {
-			  "minecraft:location": {
-				"structures": "minecraft:jungle_pyramid"
-			  }
+		"player": {
+		  "type": "minecraft:entity_properties",
+		  "entity": "this",
+		  "predicate": {
+			"minecraft:location": {
+			  "structures": "minecraft:jungle_pyramid"
 			}
 		  }
-		]
+		}
 	  },
 	  "trigger": "minecraft:location"
 	}
