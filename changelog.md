@@ -1,4 +1,9 @@
 ------------------------------------------------------
+Version 26.3-r3
+------------------------------------------------------
+- fix triple toothed snake and tainted blood crystal having broken names when they have effects
+
+------------------------------------------------------
 Version 26.3-r2
 ------------------------------------------------------
 - brewing recipes are now in the lost_relics namespace
