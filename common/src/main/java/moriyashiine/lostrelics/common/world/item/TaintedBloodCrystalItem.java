@@ -9,13 +9,11 @@ import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 import org.jspecify.annotations.Nullable;
 
 public class TaintedBloodCrystalItem extends ArrowItem {
 	public TaintedBloodCrystalItem(Properties properties) {
 		super(properties);
-		DispenserBlock.registerProjectileBehavior(this);
 	}
 
 	@Override

@@ -46,7 +46,7 @@ public abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & Clie
 		relicSkeletonModel = new RelicSkeletonModel(context.bakeLayer(RelicSkeletonModel.LAYER));
 	}
 
-	@Inject(method = "renderHand", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "submitHand", at = @At("HEAD"), cancellable = true)
 	private void lostrelics$cursedAmulet(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, Identifier skinTexture, ModelPart arm, boolean hasSleeve, CallbackInfo ci) {
 		if (CursedAmuletClientEvent.relicSkeletonTexture != null) {
 			boolean left = arm == model.leftArm;

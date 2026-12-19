@@ -12,12 +12,12 @@ public class SnakeChargeProperty implements RangeSelectItemModelProperty {
 	public static final MapCodec<SnakeChargeProperty> CODEC = MapCodec.unit(new SnakeChargeProperty());
 
 	@Override
-	public float get(ItemStack stack, @Nullable ClientLevel level, @Nullable ItemOwner owner, int seed) {
-		return TripleToothedSnakeItem.getCharges(stack);
+	public MapCodec<SnakeChargeProperty> type() {
+		return CODEC;
 	}
 
 	@Override
-	public MapCodec<SnakeChargeProperty> type() {
-		return CODEC;
+	public float get(ItemStack stack, @Nullable ClientLevel level, @Nullable ItemOwner owner, int seed) {
+		return TripleToothedSnakeItem.getCharges(stack);
 	}
 }

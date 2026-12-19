@@ -27,7 +27,7 @@ public class LostRelicsSoundsProvider extends FabricSoundsProvider {
 		exporter.add(LostRelicsSoundEvents.ENTITY_GENERIC_TRANSFORM, of().subtitle("subtitles.lost_relics.entity.generic.transform")
 				.sound(ofEvent(SoundEvents.FIRE_EXTINGUISH)));
 		exporter.add(LostRelicsSoundEvents.ENTITY_TAINTED_BLOOD_CRYSTAL_SHATTER, of().subtitle("subtitles.lost_relics.entity.tainted_blood_crystal.shatter")
-				.sound(ofEvent(SoundEvents.GLASS_BREAK)));
+				.sound(ofEvent(SoundEvents.GLASS.breakSound().get())));
 
 		exporter.add(LostRelicsSoundEvents.ITEM_RELIC_TOGGLE, of().subtitle("subtitles.lost_relics.item.relic.toggle")
 				.sound(ofEvent(SoundEvents.EXPERIENCE_ORB_PICKUP)));

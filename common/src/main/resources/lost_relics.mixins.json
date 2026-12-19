@@ -25,8 +25,7 @@
 	"cursedamulet.client.AvatarRendererMixin",
 	"cursedamulet.client.LivingEntityRendererMixin",
 	"smokingmirror.client.LivingEntityRendererMixin",
-	"tripletoothedsnake.client.ItemModelResolverMixin",
-	"tripletoothedsnake.client.RangeSelectItemModelPropertiesMixin"
+	"tripletoothedsnake.client.ItemModelResolverMixin"
   ],
   "injectors": {
 	"defaultRequire": 1

@@ -2,7 +2,6 @@ package moriyashiine.lostrelics.common.component.entity;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
@@ -43,7 +42,7 @@ public class PersistentCooldownComponent implements AutoSyncedComponent, CommonT
 		for (CooldownEntry entry : cooldownEntries) {
 			if (ItemStack.isSameItem(stack, entry.getStack())) {
 				float delta = entry.cooldown - (entry.progress + a);
-				return Mth.clamp(delta / entry.cooldown, 0, 1);
+				return Math.clamp(delta / entry.cooldown, 0, 1);
 			}
 		}
 		return 0;
